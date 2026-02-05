@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* figura à direita do parágrafo */
+      figure{
+        float: right;
+        margin-left: 16px;
+        width: 200px; /* ajuste conforme necessário */
+      }
+
+      figure img{
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: transform 0.3s ease;
+      }
+      figure img:hover{
+        transform: scale(1.1);
+      }
+      article {
+        border: 1px solid black;
+        display: flow-root;
+        padding: 10px;
+      }
+      #site-wrapper{
+        transition: transform 300ms ease; /* duração e easing */
+        transform-origin: center top; /* ponto de origem do zoom */
+      }
+      /* classe que ativa o zoom */
+      #site-wrapper.zoomed{
+        transform: scale(1.2);
+        /* 1.2 = 120% */;
+      }
+      p{
+        text-align: justify;
+      }
+      .texto{
+        padding: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="site-wrapper">
+    <main>
+      <article>
+        <h1 id="titulo">ola mundo</h1>
+        <button type="button" onclick="document.querySelector('#titulo').style.fontSize='10px'">diminuir titulo</button>
+        <button type="button" onclick="document.querySelector('#titulo').style.fontSize='30px'">aumentar titulo</button>
+        <figure>
+        <img src="https://picsum.photos/200/300" alt="imagem aleatoria" />
+        </figure>
+        <div class="texto">
+        <p id="paragrafo">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime eum
+          quidem, quam magni excepturi, ex nesciunt quisquam delectus ipsum sint
+          dignissimos numquam! Provident deserunt vitae laborum est dolorum
+          perspiciatis animi! Lorem ipsum dolor sit amet consectetur adipisicing
+          elit. Voluptatem pariatur dolorem perferendis ducimus qui, tenetur
+          eius quos eos vel. Dolor libero molestias alias, earum quae nulla
+          officiis! Incidunt, itaque dicta.
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Facilis, odio. Ipsa aliquid est assumenda fugit ab sunt expedita et facilis dolor nam iste, incidunt quae voluptatibus quod! Minima, quod quasi?
+        </p>
+        </div>
+        <button onclick="document.querySelector('#paragrafo').style.color='blue'">Mudar color da letra</button>
+        <button onclick="document.querySelector('#paragrafo').style.color='black'">Mudar color da letra</button>
+      </article>
+      <article>
+        <h2 id="titulo2">Manipulando o DOM com javascript!</h2>
+        <button type="button" onclick="document.querySelector('#titulo2').style.fontSize='10px'">diminuir titulo</button>
+        <button type="button" onclick="document.querySelector('#titulo2').style.fontSize='30px'">aumentar titulo</button>
+      </article>
+    </main>
+    </div>
+
+    <script>
+  const wrapper = document.getElementById('site-wrapper');
+
+  // respeita preferência de reduzir movimento
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.addEventListener('dblclick', (e) => {
+    e.preventDefault();
+    if (prefersReduced) {
+      // fallback sem animação
+      wrapper.style.transform = wrapper.classList.contains('zoomed') ? 'scale(1)' : 'scale(1.2)';
+      wrapper.classList.toggle('zoomed');
+      wrapper.style.transition = 'none';
+      requestAnimationFrame(()=> wrapper.style.transition = '');
+    } else {
+      wrapper.classList.toggle('zoomed');
+    }
+  });
+</script>
+  </body>
+</html>
